@@ -18,13 +18,13 @@ window.MathJax = {
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
 <style>
   :root {
-    --ink:#1d2742; --muted:#55607a; --faint:#8a93a8;
-    --glass:rgba(255,255,255,.72); --line:rgba(29,39,66,.12); --line-2:rgba(29,39,66,.24);
-    --blue:#1565c0; --gold:#a8740a;
+    --ink:#eef0fa; --muted:#a6aecb; --faint:#7680a3;
+    --glass:rgba(16,20,44,.62); --line:rgba(170,190,255,.16); --line-2:rgba(170,190,255,.32);
+    --blue:#7cc4ff; --gold:#ffc94a;
     --f-body:"Noto Sans KR",system-ui,sans-serif; --f-title:"Gowun Batang",serif; --f-mono:"JetBrains Mono",ui-monospace,monospace;
   }
   * { box-sizing:border-box; }
-  html,body { margin:0; height:100%; overflow:hidden; background:#e9edf3; color:var(--ink); font-family:var(--f-body); }
+  html,body { margin:0; height:100%; overflow:hidden; background:#0b0e24; color:var(--ink); font-family:var(--f-body); }
   #gl { position:fixed; inset:0; }
   .brand { position:fixed; top:20px; left:24px; z-index:5; pointer-events:none; transition:opacity 1s; }
   .brand.hide { opacity:0; }
@@ -33,30 +33,30 @@ window.MathJax = {
   .tools { position:fixed; top:20px; right:24px; z-index:5; display:flex; gap:6px; }
   button { font:inherit; font-size:13px; font-weight:500; color:var(--ink); background:var(--glass); border:1px solid var(--line-2);
            border-radius:999px; padding:7px 14px; cursor:pointer; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); transition:background .2s,border-color .2s,transform .15s; }
-  button:hover { background:#fff; border-color:var(--blue); }
+  button:hover { background:rgba(124,196,255,.18); border-color:var(--blue); }
   button:active { transform:scale(.97); }
-  button[aria-pressed="true"] { background:var(--ink); color:#fff; border-color:var(--ink); }
+  button[aria-pressed="true"] { background:var(--gold); color:#141833; border-color:var(--gold); }
   button:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
   button:disabled { opacity:.35; cursor:default; }
   .nav { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:5; display:flex; align-items:center; gap:14px;
          background:var(--glass); border:1px solid var(--line); border-radius:999px; padding:7px 9px;
-         backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3); box-shadow:0 12px 40px rgba(29,39,66,.16); }
+         backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3); box-shadow:0 12px 40px rgba(0,0,0,.45); }
   .nav button.arrow { font-size:15px; font-weight:700; padding:8px 18px; }
-  .nav button.next { background:var(--ink); color:#fff; border-color:var(--ink); }
-  .nav button.next:hover { background:#2d3a60; }
+  .nav button.next { background:linear-gradient(135deg,#5b7cff,#a06cd5); color:#fff; border-color:#8fa6ff; }
+  .nav button.next:hover { filter:brightness(1.12); }
   .cap { min-width:min(300px,48vw); text-align:center; }
   .cap .t { font-size:14px; font-weight:700; }
   .cap .n { color:var(--faint); font-family:var(--f-mono); font-size:12px; margin-right:8px; }
   .dots { display:flex; gap:6px; justify-content:center; margin-top:6px; }
-  .dots i { width:7px; height:7px; border-radius:50%; background:rgba(29,39,66,.15); cursor:pointer; transition:background .3s, transform .3s; }
-  .dots i.done { background:rgba(21,101,192,.45); }
+  .dots i { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,.18); cursor:pointer; transition:background .3s, transform .3s; }
+  .dots i.done { background:rgba(124,196,255,.5); }
   .dots i.cur { background:var(--gold); transform:scale(1.5); }
   #hint { position:fixed; left:50%; bottom:88px; transform:translateX(-50%); z-index:5; font-size:12px; color:var(--muted); transition:opacity 1s; pointer-events:none; white-space:nowrap; }
-  #load { position:fixed; inset:0; z-index:8; display:grid; place-items:center; background:#e9edf3; transition:opacity 1.2s; }
+  #load { position:fixed; inset:0; z-index:8; display:grid; place-items:center; background:#0b0e24; transition:opacity 1.2s; }
   #load .box { text-align:center; }
   #load .t { font-family:var(--f-title); font-size:22px; margin-bottom:14px; }
-  #load .bar { width:min(320px,70vw); height:3px; background:rgba(29,39,66,.1); border-radius:3px; overflow:hidden; margin:0 auto; }
-  #load .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#1565c0,#a8740a); transition:width .2s; }
+  #load .bar { width:min(320px,70vw); height:3px; background:rgba(255,255,255,.1); border-radius:3px; overflow:hidden; margin:0 auto; }
+  #load .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,#7cc4ff,#ffc94a); transition:width .2s; }
   #load .s { font-size:12px; color:var(--muted); margin-top:10px; font-family:var(--f-mono); }
   @media (max-width: 700px) { .brand h1 { font-size:16px; } .tools button { padding:5px 10px; font-size:12px; } .cap .t { font-size:12px; } #hint { display:none; } }
 </style>
@@ -87,8 +87,8 @@ const $ = id => document.getElementById(id);
 const QS = new URLSearchParams(location.search);
 const V3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const lin = hex => new THREE.Color(hex).convertSRGBToLinear();
-const INK = "#141b33";
-const TCOL = { g: "#8a5500", m: "#c2185b", b: "#1565c0", r: "#c62828", n: "#2e7d32" };
+const INK = "#f1e8d6";
+const TCOL = { g: "#ffc94a", m: "#ff70b0", b: "#7cc4ff", r: "#ff6b6b", n: "#66e09a" };
 
 /* ═════════════ 단계 ═════════════ */
 const STEPS = [
@@ -187,30 +187,52 @@ renderer.setPixelRatio(prFor());
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputEncoding = THREE.sRGBEncoding;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.92;
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 $("gl").appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-const HORIZON = lin("#e7ebf2").multiplyScalar(1.25);
-scene.fog = new THREE.Fog(HORIZON, 170, 620);
-const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.3, 3000);
+const HORIZON = lin("#2a2f5e");
+scene.fog = new THREE.Fog(HORIZON, 140, 900);
+const camera = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.3, 4000);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
 
-/* 하늘 */
-const skyUni = { uHor: { value: HORIZON }, uZen: { value: lin("#a9bcd8").multiplyScalar(1.3) }, uL: { value: 1 } };
-scene.add(new THREE.Mesh(new THREE.SphereGeometry(1500, 48, 24), new THREE.ShaderMaterial({
-  uniforms: skyUni, side: THREE.BackSide, depthWrite: false,
+/* 하늘: 짙은 남보라 + 지평선 빛 + 오로라 + 별 */
+const skyUni = { uHor: { value: HORIZON }, uZen: { value: lin("#070a1f") }, uTime: { value: 0 } };
+scene.add(new THREE.Mesh(new THREE.SphereGeometry(2000, 64, 32), new THREE.ShaderMaterial({
+  uniforms: skyUni, side: THREE.BackSide, depthWrite: false, fog: false,
   vertexShader: `varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position + cameraPosition, 1.0); }`,
-  fragmentShader: `uniform vec3 uHor, uZen; uniform float uL; varying vec3 vP;
-    void main(){ float h = normalize(vP).y; vec3 c = mix(uHor, uZen, smoothstep(0.02, 0.6, h)); gl_FragColor = vec4(c * uL, 1.0);
+  fragmentShader: `uniform vec3 uHor, uZen; uniform float uTime; varying vec3 vP;
+    float h21(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float n2(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+      return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+    void main(){
+      vec3 d = normalize(vP); float h = d.y, az = atan(d.z, d.x);
+      vec3 c = mix(uHor, uZen, smoothstep(-0.02, 0.55, h));
+      c += vec3(0.30, 0.16, 0.42) * exp(-abs(h) * 9.0) * 0.55;
+      c += vec3(0.05, 0.22, 0.30) * exp(-abs(h - 0.05) * 18.0) * 0.5;
+      float band = 0.0;
+      for (int i = 0; i < 3; i++) {
+        float fi = float(i);
+        float y0 = 0.22 + 0.09 * fi + 0.05 * sin(az * (2.0 + fi) + uTime * 0.05 * (1.0 + fi));
+        float w = 0.035 + 0.02 * n2(vec2(az * 3.0 + fi * 7.0, uTime * 0.05));
+        float cur = n2(vec2(az * 22.0 + fi * 13.0, uTime * 0.15 + fi)) * 0.7 + 0.3;
+        band += exp(-pow((h - y0) / w, 2.0)) * cur * (0.8 - 0.2 * fi);
+      }
+      c += mix(vec3(0.05, 0.45, 0.38), vec3(0.35, 0.18, 0.55), smoothstep(0.2, 0.45, h)) * band * 0.38;
+      vec2 sp = vec2(az * 260.0, h * 520.0), cell = floor(sp);
+      float st = h21(cell); vec2 o = vec2(h21(cell + 3.1), h21(cell + 7.7)) * 0.6 + 0.2;
+      float dot_ = smoothstep(0.16, 0.0, length(fract(sp) - o));
+      float tw = 0.6 + 0.4 * sin(uTime * 2.0 + st * 60.0);
+      c += vec3(0.85, 0.9, 1.0) * step(0.985, st) * dot_ * smoothstep(0.03, 0.25, h) * tw * 1.6;
+      gl_FragColor = vec4(c, 1.0);
       #include <tonemapping_fragment>
       #include <encodings_fragment>
     }`
 })));
 
-/* 바닥: 옅은 모눈 + 그림자 받기 */
+/* 바닥: 어두운 유리 바닥 + 은은히 빛나는 모눈 */
 function gridTex(bg, ln, cells, px) {
   const c = document.createElement("canvas"); c.width = c.height = px; const g = c.getContext("2d");
   g.fillStyle = bg; g.fillRect(0, 0, px, px); g.strokeStyle = ln; g.lineWidth = Math.max(2, px / 256);
@@ -218,25 +240,81 @@ function gridTex(bg, ln, cells, px) {
   const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
 }
 {
-  const t = gridTex("#e3e7ee", "#d3d9e3", 4, 512); t.repeat.set(2000 / 16, 2000 / 16);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(2000, 2000), new THREE.MeshStandardMaterial({ map: t, roughness: 0.92, metalness: 0 }));
+  const t = gridTex("#0e1126", "#0e1126", 4, 512), e = gridTex("#000000", "#34509e", 4, 512);
+  t.repeat.set(4000 / 16, 4000 / 16); e.repeat.copy(t.repeat);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshStandardMaterial({
+    map: t, emissive: 0xffffff, emissiveMap: e, emissiveIntensity: 0.5, roughness: 0.82, metalness: 0.0, envMapIntensity: 0.08 }));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  // 무대 아래 둥근 빛 웅덩이
+  const pool = new THREE.Mesh(new THREE.CircleGeometry(95, 64), new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `varying vec2 vUv; void main(){ float r = length(vUv - 0.5) * 2.0; vec3 c = mix(vec3(0.20, 0.16, 0.42), vec3(0.06, 0.16, 0.26), r) * pow(max(0.0, 1.0 - r), 1.6) * 0.45; gl_FragColor = vec4(c, 1.0); }`
+  }));
+  pool.rotation.x = -Math.PI / 2; pool.position.set(0, 0.03, 8); scene.add(pool);
 }
 
-/* 조명 */
-const hemi = new THREE.HemisphereLight(lin("#ffffff"), lin("#aab3c2"), 0.45); scene.add(hemi);
-const key = new THREE.DirectionalLight(lin("#fff2df"), 1.9);
+/* 먼 산 그림자 (깊이감) */
+for (const [R, H, col] of [[1100, 120, "#141838"], [1500, 210, "#0f1330"]]) {
+  const seg = 256, P = [], I = [];
+  for (let i = 0; i <= seg; i++) {
+    const t = i / seg * Math.PI * 2;
+    const hgt = H * (0.35 + 0.35 * Math.sin(t * 3 + R) * Math.sin(t * 7.3 + 1.7) + 0.2 * Math.abs(Math.sin(t * 17.1 + R * 0.01)) + 0.1 * Math.sin(t * 41.0));
+    P.push(Math.cos(t) * R, -20, Math.sin(t) * R, Math.cos(t) * R, Math.max(10, hgt), Math.sin(t) * R);
+  }
+  for (let i = 0; i < seg; i++) { const q = i * 2; I.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I);
+  scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: lin(col), side: THREE.DoubleSide, fog: false })));
+}
+
+/* 떠 있는 수정 (멀리서 천천히 돈다) */
+const crystals = [];
+{
+  const mats = ["#6c5ce7", "#2ec4b6", "#a06cd5", "#4f7cff"].map(c => new THREE.MeshPhysicalMaterial({
+    color: lin(c), emissive: lin(c), emissiveIntensity: 0.35, roughness: 0.15, metalness: 0.2, clearcoat: 1, flatShading: true, transparent: true, opacity: 0.85 }));
+  for (let i = 0; i < 18; i++) {
+    const a = i / 18 * Math.PI * 2 + (i % 3) * 0.2, r = 240 + (i * 53 % 160);
+    const m = new THREE.Mesh(i % 2 ? new THREE.OctahedronGeometry(1, 0) : new THREE.IcosahedronGeometry(1, 0), mats[i % 4]);
+    const sc = 4 + (i * 37 % 8); m.scale.set(sc, sc * 1.6, sc);
+    m.position.set(Math.cos(a) * r, 30 + (i * 29 % 60), Math.sin(a) * r - 40);
+    m.userData = { y0: m.position.y, ph: i * 1.3, sp: 0.1 + (i % 5) * 0.03 };
+    scene.add(m); crystals.push(m);
+  }
+}
+
+/* 떠다니는 빛 알갱이 */
+const motes = (() => {
+  const n = 2600, p = new Float32Array(n * 3), seed = new Float32Array(n);
+  for (let i = 0; i < n; i++) { p[i * 3] = (Math.random() - 0.5) * 260; p[i * 3 + 1] = Math.random() * 70; p[i * 3 + 2] = (Math.random() - 0.5) * 220 - 10; seed[i] = Math.random(); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p, 3)); g.setAttribute("seed", new THREE.BufferAttribute(seed, 1));
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uTime: { value: 0 }, uPR: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `attribute float seed; uniform float uTime, uPR; varying float vA; varying float vS;
+      void main(){ vec3 p = position; p.y = mod(p.y + uTime * (0.4 + seed * 0.8), 70.0); p.x += sin(uTime * 0.25 + seed * 40.0) * 2.0; p.z += cos(uTime * 0.2 + seed * 30.0) * 2.0;
+        vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv; vS = seed;
+        gl_PointSize = clamp((40.0 + 60.0 * seed) * uPR / -mv.z, 0.8 * uPR, 6.0 * uPR);
+        vA = (0.55 + 0.45 * sin(uTime * (1.0 + seed * 2.0) + seed * 50.0)) * smoothstep(0.0, 8.0, p.y) * smoothstep(70.0, 55.0, p.y); }`,
+    fragmentShader: `varying float vA; varying float vS; void main(){ float r = length(gl_PointCoord - 0.5);
+      vec3 c = mix(vec3(0.45, 0.75, 1.0), vec3(0.9, 0.7, 1.0), vS); gl_FragColor = vec4(c * smoothstep(0.5, 0.0, r) * vA * 0.55, 1.0); }`
+  });
+  const pts = new THREE.Points(g, m); pts.frustumCulled = false; scene.add(pts); return m;
+})();
+
+/* 조명: 따뜻한 주광 + 차가운 테두리광 */
+const hemi = new THREE.HemisphereLight(lin("#9fb0ff"), lin("#151833"), 0.45); scene.add(hemi);
+const key = new THREE.DirectionalLight(lin("#ffe9cf"), 2.1);
 key.position.set(-45, 80, 70); key.target.position.set(0, 12, 0);
 key.castShadow = true; key.shadow.mapSize.set(4096, 4096);
 Object.assign(key.shadow.camera, { left: -80, right: 80, top: 70, bottom: -70, near: 10, far: 320 });
 key.shadow.bias = -0.0004; key.shadow.normalBias = 0.03; key.shadow.radius = 2;
 scene.add(key); scene.add(key.target);
-const rim = new THREE.DirectionalLight(lin("#d6e4ff"), 0.9); rim.position.set(50, 35, -70); scene.add(rim);
+const rim = new THREE.DirectionalLight(lin("#7fd8ff"), 1.5); rim.position.set(50, 35, -70); scene.add(rim);
+const rim2 = new THREE.DirectionalLight(lin("#c38bff"), 0.9); rim2.position.set(-60, 20, -50); scene.add(rim2);
 const fill = new THREE.DirectionalLight(lin("#ffffff"), 0.3); scene.add(fill); scene.add(fill.target);
 
 /* ═════════════ 3D 글자 ═════════════ */
 const MATH_SCALE = 1.08;
-const WHITE_L = new THREE.Color(1, 1, 1);
+const SIDE_L = lin("#1a2150");
 let FB, FT;
 const svgLoader = new THREE.SVGLoader();
 function b64buf(b64) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
@@ -360,7 +438,7 @@ function chunkGeo(pieces, size, gStart, gTotal, ox0) {
     }
   };
   const G = Math.max(1, gTotal - 1);
-  pieces.forEach(p => { if (!p.side) p.side = p.color.clone().lerp(WHITE_L, 0.45); });
+  pieces.forEach(p => { if (!p.side) p.side = p.color.clone().lerp(SIDE_L, 0.6); });
   pieces.forEach((p, i) => put(p.arr.f, p.arr.fn, p, (gStart + i) / G, false));
   pieces.forEach((p, i) => put(p.arr.s, p.arr.sn, p, (gStart + i) / G, true));
   const geo = new THREE.BufferGeometry();
@@ -458,19 +536,19 @@ const graph = (() => {
   const g = new THREE.Group(); scene.add(g);
   const G = { g, a: GA(0), built: NaN, prog: 0 };
   // 뒤판 (모눈) — 바닥에서 솟아오른다
-  const bt = gridTex("#f6f7fa", "#dfe3ea", 2, 256); bt.repeat.set(23, 23);
+  const bt = gridTex("#121733", "#33478c", 2, 256); bt.repeat.set(23, 23);
   const board = new THREE.Mesh(new THREE.BoxGeometry(46, 46, 0.8), [null, null, null, null, null, null].map((_, i) =>
-    new THREE.MeshStandardMaterial({ color: i === 4 ? 0xffffff : lin("#cfd5df"), map: i === 4 ? bt : null, roughness: 0.85, transparent: true })));
+    new THREE.MeshStandardMaterial({ color: i === 4 ? 0xffffff : lin("#2c3566"), map: i === 4 ? bt : null, emissive: i === 4 ? 0xffffff : 0x000000, emissiveMap: i === 4 ? bt : null, emissiveIntensity: 0.15, roughness: 0.7, metalness: 0.0, envMapIntensity: 0.15, transparent: true })));
   board.castShadow = true; board.receiveShadow = true; g.add(board);
   // y=k 반투명 판
   const sheet = new THREE.Mesh(new THREE.PlaneGeometry(1, 18), new THREE.MeshPhysicalMaterial({ color: lin("#f3c04a"), transparent: true, opacity: 0.2, roughness: 0.2, depthWrite: false, side: THREE.DoubleSide }));
   sheet.rotation.x = -Math.PI / 2; g.add(sheet);
   const base = rod(solid("#a8740a", { metalness: 0.5 }), 0.13); g.add(base);
   // 곡선 관
-  const curve = new THREE.Mesh(new THREE.BufferGeometry(), solid("#283593", { roughness: 0.22, clearcoat: 1 })); curve.castShadow = true; g.add(curve);
+  const curve = new THREE.Mesh(new THREE.BufferGeometry(), solid("#2468ff", { roughness: 0.4, clearcoat: 0.3, emissive: lin("#1a47d6"), emissiveIntensity: 0.6 })); curve.castShadow = true; g.add(curve);
   // 곡선과 y=k 사이 반투명 커튼 (앞뒤 두 장) + 갈비뼈
   const curtain = new THREE.Mesh(new THREE.BufferGeometry(), shaded(`uniform float uK; varying float vT; varying float vS;
-    void main(){ vec3 c = vS > 0.0 ? vec3(0.10, 0.32, 0.85) : vec3(0.80, 0.10, 0.32); gl_FragColor = vec4(c, (0.05 + 0.30 * vT * vT) * uK);
+    void main(){ vec3 c = vS > 0.0 ? vec3(0.25, 0.55, 1.0) : vec3(1.0, 0.25, 0.55); gl_FragColor = vec4(c, (0.05 + 0.32 * vT * vT) * uK);
       #include <tonemapping_fragment>
       #include <encodings_fragment>
     }`, { uK: { value: 0 } }));
@@ -482,18 +560,18 @@ const graph = (() => {
   const roots = [0, 1, 2].map(() => {
     const r = new THREE.Group();
     const s = new THREE.Mesh(new THREE.SphereGeometry(0.62, 32, 20), gold); s.castShadow = true; r.add(s); r.userData.s = s;
-    const pole = rod(solid("#7d8698", { clearcoat: 0 }), 0.08); pole.scale.y = K; pole.position.y = -K / 2; r.add(pole);
+    const pole = rod(solid("#9aa6c8", { clearcoat: 0 }), 0.08); pole.scale.y = K; pole.position.y = -K / 2; r.add(pole);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(1.1, 0.08, 10, 56), gold); ring.castShadow = true; r.add(ring); r.userData.ring = ring;
-    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.9, 0.25, 32), solid("#7d8698", { clearcoat: 0 })); foot.position.y = -K + 0.12; foot.receiveShadow = true; r.add(foot);
+    const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.9, 0.25, 32), solid("#9aa6c8", { clearcoat: 0 })); foot.position.y = -K + 0.12; foot.receiveShadow = true; r.add(foot);
     g.add(r); return r;
   });
   // 접선 두 개 (x=2 / x=a)
   const tans = [
-    { at: s => 2, show: s => s >= 4 && s <= 8, color: (s, m) => s <= 6 ? (m < 0 ? "#2e7d32" : "#c62828") : "#c2185b" },
-    { at: s => G.a, show: s => s >= 9, color: () => "#b8860b" },
+    { at: s => 2, show: s => s >= 4 && s <= 8, color: (s, m) => s <= 6 ? (m < 0 ? "#4cd07d" : "#ff5a5a") : "#ff5fa2" },
+    { at: s => G.a, show: s => s >= 9, color: () => "#ffc94a" },
   ].map(t => { t.mesh = rod(solid("#c2185b"), 0.17); g.add(t.mesh); t.v = 0; A(() => t.show(step), v => t.v = clamp01(v), 0.9, 0.4); return t; });
   // 거리 점선 호
-  const dotMat = solid("#c2185b", { roughness: 0.35 });
+  const dotMat = solid("#ff5fa2", { roughness: 0.35, emissive: lin("#ff5fa2"), emissiveIntensity: 0.3 });
   const arcs = [
     { show: s => s === 7 || s === 8, x1: a => a, x2: () => 2, depth: 1.0, fwd: 1, labels: [["l", s => s < 8], ["l=1", s => s >= 8]] },
     { show: s => s === 7 || s === 8, x1: () => 2, x2: () => 6, depth: 0.8, fwd: 1, labels: [["4", () => true]] },
@@ -526,16 +604,16 @@ const graph = (() => {
       [label("$\\Cg{2}$", 1.8, on, { delay: 0.9 })], [label("$\\Cg{6}$", 1.8, on, { delay: 1.0 })],
     ];
     tans[0].labs = [
-      label("$\\Cr{f'(2)>0\\ \\boldsymbol\\times}$", 1.5, () => step >= 4 && step <= 6 && G.slope >= 0, { chip: "#ffffff", speed: 1.6 }),
-      label("$\\Cn{f'(2)<0\\ \\checkmark}$", 1.5, () => step >= 4 && step <= 6 && G.slope < 0, { chip: "#ffffff", speed: 1.6 }),
-      label("$\\Cm{f'(2)=-4l}$", 1.5, () => step === 7, { chip: "#ffffff", delay: 0.8 }),
-      label("$\\Cm{f'(2)=-4}$", 1.5, () => step === 8, { chip: "#ffffff" }),
+      label("$\\Cr{f'(2)>0\\ \\boldsymbol\\times}$", 1.5, () => step >= 4 && step <= 6 && G.slope >= 0, { chip: "#262f5e", speed: 1.6 }),
+      label("$\\Cn{f'(2)<0\\ \\checkmark}$", 1.5, () => step >= 4 && step <= 6 && G.slope < 0, { chip: "#262f5e", speed: 1.6 }),
+      label("$\\Cm{f'(2)=-4l}$", 1.5, () => step === 7, { chip: "#262f5e", delay: 0.8 }),
+      label("$\\Cm{f'(2)=-4}$", 1.5, () => step === 8, { chip: "#262f5e" }),
     ];
     tans[1].labs = [
-      label("$\\Cg{f'(a)=\\ ?}$", 1.5, () => step === 9, { chip: "#ffffff", delay: 0.8 }),
-      label("$\\Cg{f'(a)=5}$", 1.5, () => step >= 10, { chip: "#ffffff" }),
+      label("$\\Cg{f'(a)=\\ ?}$", 1.5, () => step === 9, { chip: "#262f5e", delay: 0.8 }),
+      label("$\\Cg{f'(a)=5}$", 1.5, () => step >= 10, { chip: "#262f5e" }),
     ];
-    arcs.forEach(ac => { ac.labs = ac.labels.map(([t, w]) => label(`$\\Cm{${t}}$`, 1.7, () => ac.show(step) && w(step), { chip: "#ffffff", delay: 0.9 })); });
+    arcs.forEach(ac => { ac.labs = ac.labels.map(([t, w]) => label(`$\\Cm{${t}}$`, 1.7, () => ac.show(step) && w(step), { chip: "#262f5e", delay: 0.9 })); });
   };
 
   function rebuild() {
@@ -563,7 +641,7 @@ const graph = (() => {
     curtain.geometry = cg;
     const R = [], C = [];
     for (let x = Math.ceil(best[0][0] * 4) / 4; x <= best[best.length - 1][0]; x += 0.25) {
-      const y = fk(x, a), c = y >= 0 ? [0.12, 0.3, 0.8] : [0.75, 0.1, 0.3];
+      const y = fk(x, a), c = y >= 0 ? [0.35, 0.6, 1.0] : [1.0, 0.35, 0.6];
       R.push(X(x), K, 0, X(x), Y(y), 0); C.push(...c, ...c);
     }
     ribs.geometry.dispose();
@@ -582,8 +660,8 @@ const graph = (() => {
     board.position.set(X(3.3), -23 + 46 * bp, -7); board.visible = vis;
     // 뒤판: 카메라가 옆이나 뒤로 돌아가면 투명해져 그래프가 보인다
     const vz = (camera.position.z - board.position.z) / Math.max(1e-3, camera.position.distanceTo(board.position));
-    const op = 0.06 + 0.94 * THREE.MathUtils.smoothstep(vz, 0.2, 0.55);
-    board.material.forEach(m => { m.opacity = op; m.depthWrite = op > 0.98; });
+    const op = 0.05 + 0.83 * THREE.MathUtils.smoothstep(vz, 0.2, 0.55);
+    board.material.forEach(m => { m.opacity = op; m.depthWrite = false; });
     const cp = easeIO(clamp01(P * 1.3 - 0.25));
     curve.geometry.setDrawRange(0, Math.floor(cp * 300) * 16 * 6); curve.visible = cp > 0.001;
     curtain.material.uniforms.uK.value = clamp01(P * 1.6 - 0.6); curtain.visible = vis;
@@ -677,7 +755,7 @@ async function buildAll(progress) {
     for (const s of t.strikes || []) {
       const cs = s.ids.map(id => L.chunks.find(c => c.id === id));
       const x0 = Math.min(...cs.map(c => c.bx0)) - 0.2, x1 = Math.max(...cs.map(c => c.bx1)) + 0.2, yc = (Math.min(...cs.map(c => c.by0)) + Math.max(...cs.map(c => c.by1))) / 2;
-      const r = rod(solid("#d32f2f"), 0.11 * t.size); r.rotation.z = Math.PI / 2 - 0.1; r.position.set((x0 + x1) / 2, yc, L.dep * t.size / 2 + 0.25); L.group.add(r);
+      const r = rod(solid("#ff4d4d", { emissive: lin("#ff4d4d"), emissiveIntensity: 0.25 }), 0.11 * t.size); r.rotation.z = Math.PI / 2 - 0.1; r.position.set((x0 + x1) / 2, yc, L.dep * t.size / 2 + 0.25); L.group.add(r);
       A(() => L.when() && step >= s.from && step <= s.to, v => { const e = easeOut(clamp01(v)); r.scale.y = Math.max(1e-3, (x1 - x0) * e); r.visible = v > 0.001; }, 1.4, s.delay || 0);
     }
     LINES.push(L);
@@ -690,7 +768,7 @@ async function buildAll(progress) {
   // 정답 배지 (왼쪽 빈자리)
   const B = buildLine({ text: "$\\Cg{f'(a)=5}$", size: 5.2, align: "cc", depth: 0.6 });
   badge = new THREE.Group(); badge.add(B.group);
-  const bc = chip(B.width + 5, B.y1 - B.y0 + 3.6, "#fffaf0", 0.5); bc.position.z = -B.dep * 5.2 / 2 - 0.05; badge.add(bc);
+  const bc = chip(B.width + 5, B.y1 - B.y0 + 3.6, "#232b58", 0.5); bc.position.z = -B.dep * 5.2 / 2 - 0.05; badge.add(bc);
   badge.position.set(-36, 25, 6); badge.rotation.y = 0.3; scene.add(badge);
   A(() => step >= 10, v => {
     B.uni.uProg.value = clamp01(v); for (const c of B.chunks) c.mesh.visible = v > 0.001;
@@ -833,6 +911,7 @@ function onResize() {
   const pr = prFor();
   renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 1.2 ? 62 : camera.aspect < 1.6 ? 46 : 40; camera.updateProjectionMatrix();
+  motes.uniforms.uPR.value = pr;
 }
 addEventListener("resize", onResize); onResize();
 
@@ -850,7 +929,7 @@ function tick(dt) {
   if (!introReady && introT > 1.6) introReady = true;
   // 조명: 처음엔 어둡다가 켜진다
   const li = introT > 3.2 ? 1 : easeOut(clamp01((introT - 1.2) / 2.0)) * (introT < 1.9 && Math.sin(introT * 70) < 0 ? 0.4 : 1);
-  renderer.toneMappingExposure = 0.92 * (0.08 + 0.92 * li);
+  renderer.toneMappingExposure = 1.0 * (0.08 + 0.92 * li);
   for (const o of anims) {
     const tg = o.when() ? 1 : -o.delay;
     if (tg > o.v) o.v = Math.min(tg, o.v + dt * o.speed); else o.v = Math.max(tg, o.v - dt * o.speed * 1.8);
@@ -862,6 +941,8 @@ function tick(dt) {
     for (const c of L.chunks) if (!c.src) c.mesh.visible = c.baseVis && !(!on && c.consumers.some(k => k.fly > 0.001));
   }
   graph.update(dt, time);
+  skyUni.uTime.value = time; motes.uniforms.uTime.value = time;
+  for (const c of crystals) { c.rotation.y += dt * c.userData.sp; c.rotation.x = Math.sin(time * 0.2 + c.userData.ph) * 0.3; c.position.y = c.userData.y0 + Math.sin(time * 0.4 + c.userData.ph) * 3; }
   confetti.update(dt);
   if (badge) badge.rotation.y = 0.3 + Math.sin(time * 0.6) * 0.15;
   // 카메라
